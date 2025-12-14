@@ -1,0 +1,3 @@
+@echo off
+echo Starting FreshMart React App...
+npm run dev

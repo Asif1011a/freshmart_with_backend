@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Server Test</title>
+</head>
+<body>
+    <h1>Quick Server Test</h1>
+    <button onclick="testServer()">Test Server</button>
+    <div id="result"></div>
+
+    <script>
+        async function testServer() {
+            const result = document.getElementById('result');
+            
+            // Test 1: Direct server access
+            try {
+                result.innerHTML = 'Testing server...';
+                const response = await fetch('http://localhost:5000/', {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    result.innerHTML = `✅ Server Connected: ${JSON.stringify(data)}`;
+                } else {
+                    result.innerHTML = `❌ Server Error: ${response.status}`;
+                }
+            } catch (error) {
+                result.innerHTML = `❌ Connection Failed: ${error.message}`;
+                
+                // Try alternative test
+                setTimeout(() => {
+                    result.innerHTML += '<br><br>Trying alternative method...';
+                    window.open('http://localhost:5000/', '_blank');
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

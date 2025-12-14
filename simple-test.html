@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <button onclick="testAPI()">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        function testAPI() {
+            const result = document.getElementById('result');
+            
+            // Use JSONP instead of fetch to avoid CORS
+            const script = document.createElement('script');
+            script.src = 'http://localhost:5000/?callback=handleResponse';
+            document.head.appendChild(script);
+            
+            window.handleResponse = function(data) {
+                result.innerHTML = `✅ API Connected: ${JSON.stringify(data)}`;
+                document.head.removeChild(script);
+            };
+            
+            // Fallback if JSONP doesn't work
+            setTimeout(() => {
+                if (!result.innerHTML.includes('✅')) {
+                    result.innerHTML = '❌ Connection failed. Try opening a new tab and go to: http://localhost:5000';
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

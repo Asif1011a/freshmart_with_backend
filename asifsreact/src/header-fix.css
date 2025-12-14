@@ -1,0 +1,89 @@
+/* Clean Header Fix */
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 60px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #38a169;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+
+
+@media (max-width: 950px) {
+  .header-center {
+    display: none;
+  }
+  
+  .header-right {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .header .container {
+    padding: 0.8rem 1rem;
+    height: 60px;
+  }
+  
+  .logo {
+    position: static;
+  }
+  
+  .header-right {
+    position: static;
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .container {
+    padding: 0.6rem 0.8rem;
+    height: 55px;
+  }
+  
+
+}
+
+@media (max-width: 400px) {
+  .header .container {
+    padding: 0.5rem;
+    height: 50px;
+  }
+  
+  .header-right {
+    gap: 0.5rem;
+  }
+  
+
+}
